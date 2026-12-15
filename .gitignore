@@ -1,4 +1,5 @@
-# Guion original en Word: no se publica
+# Guiones en Word y PDF: no se publican
 *.doc
 *.docx
+*.pdf
 ~$*

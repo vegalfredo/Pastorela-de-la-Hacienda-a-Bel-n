@@ -1,14 +1,17 @@
-// Guarda la página, las letras y los audios para que funcionen sin internet.
-// Este archivo lo genera el armado de la página: los nombres cambian si cambian los audios o las letras.
+// Guarda la página, las letras, las imágenes y los audios para que funcionen sin internet.
+// Si cambia un audio, una letra o una imagen que ya existía, cambia el nombre de CACHE_RECURSOS aquí y en index.html.
 const CACHE_PAGINA = 'pastorela-pagina';
 const CACHE_RECURSOS = 'pastorela-recursos-0fbd40246158';
 const LETRAS = ["fonts/literata.woff2", "fonts/special-elite.woff2"];
+const IMAGENES = Array.from({ length: 21 }, function (_, i) {
+  return 'imagenes/escena-' + String(i + 1).padStart(2, '0') + '.webp';
+});
 const ESPERA_RED = 3500;
 
 self.addEventListener('install', function (evento) {
   evento.waitUntil(Promise.all([
     caches.open(CACHE_PAGINA).then(function (c) { return c.add('./'); }),
-    caches.open(CACHE_RECURSOS).then(function (c) { return c.addAll(LETRAS); })
+    caches.open(CACHE_RECURSOS).then(function (c) { return c.addAll(LETRAS.concat(IMAGENES)); })
   ]).then(function () { return self.skipWaiting(); }));
 });
 
